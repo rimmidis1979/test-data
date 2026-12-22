@@ -18,34 +18,22 @@ flowchart LR
   Client --> C1
   C2["GlobalExceptionHandler"]
   Client --> C2
-  C3["PurchaseOrderController"]
-  Client --> C3
   S0["VendorService"]
   C0 --> S0
-  S1["PurchaseOrderService"]
-  C1 --> S1
   R0["VendorRepository"]
   S0 --> R0
   R0 --> DB[("PostgreSQL / H2 JPA")]
-  R1["PurchaseOrderRepository"]
-  S1 --> R1
-  R1 --> DB[("PostgreSQL / H2 JPA")]
 ```
 
 ## 3. Live REST API Contract Catalog
 | HTTP Method | URI Template | Expected Status | Summary |
 | --- | --- | --- | --- |
-| `GET` | `/actuator/health` | `200` | test-data Health Check |
-| `GET` | `/` | `200` | test-data GET / |
-| `GET` | `/api/v1/vendors` | `200` | test-data GET /api/v1/vendors |
-| `GET` | `/api/v1/vendors/{id}` | `200` | test-data GET /api/v1/vendors/{id} |
-| `POST` | `/api/v1/vendors` | `201` | test-data POST /api/v1/vendors |
-| `PUT` | `/api/v1/vendors/{id}` | `200` | test-data PUT /api/v1/vendors/{id} |
-| `DELETE` | `/api/v1/vendors/{id}` | `204` | test-data DELETE /api/v1/vendors/{id} |
-| `DELETE` | `/api/v1/vendors` | `204` | test-data DELETE /api/v1/vendors |
-| `GET` | `/api/v1/purchase-orders` | `200` | test-data GET /api/v1/purchase-orders |
-| `GET` | `/api/v1/purchase-orders/{id}` | `200` | test-data GET /api/v1/purchase-orders/{id} |
-| `POST` | `/api/v1/purchase-orders` | `201` | test-data POST /api/v1/purchase-orders |
-| `PUT` | `/api/v1/purchase-orders/{id}` | `200` | test-data PUT /api/v1/purchase-orders/{id} |
-| `DELETE` | `/api/v1/purchase-orders/{id}` | `204` | test-data DELETE /api/v1/purchase-orders/{id} |
+| `GET` | `/actuator/health` | `200` | verify-sdlc-lifecycle-11858 Health Check |
+| `GET` | `/` | `200` | verify-sdlc-lifecycle-11858 GET / |
+| `GET` | `/api/v1/vendors` | `200` | verify-sdlc-lifecycle-11858 GET /api/v1/vendors |
+| `GET` | `/api/v1/vendors/{id}` | `200` | verify-sdlc-lifecycle-11858 GET /api/v1/vendors/{id} |
+| `POST` | `/api/v1/vendors` | `201` | verify-sdlc-lifecycle-11858 POST /api/v1/vendors |
+| `PUT` | `/api/v1/vendors/{id}` | `200` | verify-sdlc-lifecycle-11858 PUT /api/v1/vendors/{id} |
+| `DELETE` | `/api/v1/vendors/{id}` | `204` | verify-sdlc-lifecycle-11858 DELETE /api/v1/vendors/{id} |
+| `DELETE` | `/api/v1/vendors` | `204` | verify-sdlc-lifecycle-11858 DELETE /api/v1/vendors |
 
