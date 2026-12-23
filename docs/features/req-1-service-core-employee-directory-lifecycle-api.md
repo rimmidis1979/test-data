@@ -2,7 +2,7 @@
 
 - **Feature Key:** `req-1-service-core-employee-directory-lifecycle-api`
 - **Status:** `GROUNDED`
-- **Last Updated By Custom Workspace:** `req-2-web-employee-directory-onboarding-shell` (`feat/employee-management-system-req-2-web-employee-directory-onboarding-shell` @ `pending`)
+- **Last Updated By Custom Workspace:** `req-1-service-core-employee-directory-lifecycle-api` (`feat/employee-management-system-req-1-service-core-employee-directory-lifecycle-api` @ `pending`)
 - **Capabilities:** REST API
 
 ## Specification
@@ -18,15 +18,12 @@ Given a duplicate email within the same tenant, When POST /api/v1/employees is c
 
 Given a DELETE request on /api/v1/employees/{id}, When executed, Then return 405 Method Not Allowed with zero physical row removal.
 
-## Latest Requirement Delta (`req-2-web-employee-directory-onboarding-shell`)
-Project: employee-portal-web (EPW-201) | Depends On: REQ-1
+## Latest Requirement Delta (`req-1-service-core-employee-directory-lifecycle-api`)
+Project: employee-core-service (ECS-101)
 
-Requirement: Deliver /login, /employees, and an onboarding drawer using React, TypeScript, TanStack Query, React Hook Form, and Zod, enforcing <RoleGuard>, X-Tenant-ID headers, queryClient.clear() on tenant switch, and a 423 read-only banner when suspended.
+Requirement: Provide tenant-scoped POST /api/v1/employees, GET /api/v1/employees, GET /api/v1/employees/{id}, and PATCH /api/v1/employees/{id}/status with auto-generated employee_code (EMP-YYYY-NNNN), UNIQUE (tenant_id, email) per tenant, NUMERIC(12,2) base salary/rate fields, and soft-delete (is_deleted = FALSE).
 
 Acceptance Criteria:
-
-Given an EMPLOYEE role, When /employees loads without admin privileges, Then mutation buttons are hidden and direct calls to restricted routes render a 403 Access Denied state.
-
-Given a 409 Conflict on duplicate email, When submitting the onboarding drawer, Then display an inline conflict error without losing form input.
-
-Given a tenant switch, When the view updates, Then TanStack Query cache is cleared before fetching the new tenant's directory.
+Given a valid employee payload and X-Tenant-ID matching the JWT tenant_id, When POST /api/v1/employees is called by HR_MANAGER, Then return 201 Created with status = PENDING_VERIFICATION.
+Given a duplicate email within the same tenant, When POST /api/v1/employees is called, Then return 409 Conflict; the same email in a separate tenant succeeds.
+Given a DELETE request on /api/v1/employees/{id}, When executed, Then return 405 Method Not Allowed with zero physical row removal.
