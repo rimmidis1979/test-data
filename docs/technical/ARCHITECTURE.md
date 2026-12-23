@@ -17,6 +17,9 @@ flowchart LR
   RC0["Req1ServiceCoreEmployeeDirectoryLifecycleAView.tsx"]
   AppShell --> RC0
   RC0 --> API0["apiClient.ts"]
+  RC2["Req2WebEmployeeDirectoryOnboardingShell.tsx"]
+  AppShell --> RC2
+  RC2 --> API0["apiClient.ts"]
   API0["apiClient.ts"] --> Backend["Backend REST / OpenAPI Service"]
 ```
 

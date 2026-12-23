@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Lock, Unlock } from 'lucide-react';
 import type { UserRole } from './types/domain';
 import { Req1ServiceCoreEmployeeDirectoryLifecycleAView } from './components/Req1ServiceCoreEmployeeDirectoryLifecycleAView';
+import { Req2WebEmployeeDirectoryOnboardingShell } from './components/Req2WebEmployeeDirectoryOnboardingShell';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -14,8 +15,8 @@ const queryClient = new QueryClient({
 });
 
 export const App: React.FC = () => {
-  const [activeView, setActiveView] = useState<string>('Req1ServiceCoreEmployeeDirectoryLifecycleAView');
-  const [activeRole, setActiveRole] = useState<UserRole | undefined>('HR_MANAGER');
+  const [activeView, setActiveView] = useState<string>('Req2WebEmployeeDirectoryOnboardingShell');
+  const [activeRole, setActiveRole] = useState<UserRole | undefined>('PLATFORM_SUPER_ADMIN');
   const [workspaceLocked, setWorkspaceLocked] = useState<boolean>(false);
 
   return (
@@ -26,6 +27,7 @@ export const App: React.FC = () => {
             <span className="text-sm font-bold tracking-tight text-slate-900">employee-management-system-web</span>
             <div className="flex flex-wrap items-center gap-1">
               <button type="button" onClick={() => setActiveView('Req1ServiceCoreEmployeeDirectoryLifecycleAView')} className={`px-3 py-1.5 text-xs font-medium rounded-md ${activeView === 'Req1ServiceCoreEmployeeDirectoryLifecycleAView' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}`}>Req1ServiceCoreEmployeeDirectoryLifecycleAView</button>
+              <button type="button" onClick={() => setActiveView('Req2WebEmployeeDirectoryOnboardingShell')} className={`px-3 py-1.5 text-xs font-medium rounded-md ${activeView === 'Req2WebEmployeeDirectoryOnboardingShell' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}`}>Req2WebEmployeeDirectoryOnboardingShell</button>
             </div>
           </div>
           <div className="flex items-center gap-2.5 text-xs">
@@ -37,10 +39,11 @@ export const App: React.FC = () => {
                 onChange={(e) => setActiveRole(e.target.value as UserRole)}
                 className="px-2 py-1 border border-slate-300 rounded bg-white font-mono text-xs"
               >
-                <option value="HR_MANAGER">HR_MANAGER</option>
                 <option value="PLATFORM_SUPER_ADMIN">PLATFORM_SUPER_ADMIN</option>
                 <option value="TENANT_ADMIN">TENANT_ADMIN</option>
+                <option value="HR_MANAGER">HR_MANAGER</option>
                 <option value="LINE_MANAGER">LINE_MANAGER</option>
+                <option value="EMPLOYEE">EMPLOYEE</option>
               </select>
             </label>
             <button
@@ -59,6 +62,7 @@ export const App: React.FC = () => {
         </nav>
         <main>
           {activeView === 'Req1ServiceCoreEmployeeDirectoryLifecycleAView' && <Req1ServiceCoreEmployeeDirectoryLifecycleAView activeRole={activeRole} workspaceLocked={workspaceLocked} />}
+          {activeView === 'Req2WebEmployeeDirectoryOnboardingShell' && <Req2WebEmployeeDirectoryOnboardingShell activeRole={activeRole} workspaceLocked={workspaceLocked} />}
         </main>
       </div>
     </QueryClientProvider>

@@ -46,9 +46,9 @@ Given a valid employee payload and X-Tenant-ID matching the JWT tenant_id, When 
 Given a duplicate email within the same tenant, When POST /api/v1/employees is called, Then return 409 Conflict; the same email in a separate tenant succeeds.
 
 Given a DELETE request on /api/v1/employees/{id}, When executed, Then return 405 Method Not Allowed with zero physical row removal.
-- **Delivery Status & Git Lineage:** `COMPLETED` on branch `feat/employee-management-system-req-1-service-core-employee-directory-lifecycle-api` (`pending`)
+- **Delivery Status & Git Lineage:** `COMPLETED` on branch `feat/employee-management-system-req-1-service-core-employee-directory-lifecycle-api` (`692604d8`)
 - **New Features Added to Product:** **REQ-1 (Service): Core Employee Directory & Lifecycle API** (`req-1-service-core-employee-directory-lifecycle-api`)
-- **Custom Workspace Deliverables:** `3` documentation artifact(s), `12` committed/code file(s) · Maven Compile `PASSED`, JUnit 5 Tests `0/0`
+- **Custom Workspace Deliverables:** `3` documentation artifact(s), `20` committed/code file(s) · Maven Compile `PASSED`, JUnit 5 Tests `0/0`
 
 ### Requirement 2 — REQ-2 (Web): Employee Directory & Onboarding Shell (Custom Workspace `req-2-web-employee-directory-onboarding-shell`)
 - **Requirement Objective:** Project: employee-portal-web (EPW-201) | Depends On: REQ-1
@@ -62,8 +62,8 @@ Given an EMPLOYEE role, When /employees loads without admin privileges, Then mut
 Given a 409 Conflict on duplicate email, When submitting the onboarding drawer, Then display an inline conflict error without losing form input.
 
 Given a tenant switch, When the view updates, Then TanStack Query cache is cleared before fetching the new tenant's directory.
-- **Delivery Status & Git Lineage:** `EXECUTING` on branch `feat/req-2-web-employee-directory-onboarding-shell` (`uncommitted`)
+- **Delivery Status & Git Lineage:** `COMPLETED` on branch `feat/employee-management-system-req-2-web-employee-directory-onboarding-shell` (`pending`)
 - **New Features Added to Product:** **REQ-2 (Web): Employee Directory & Onboarding Shell** (`req-2-web-employee-directory-onboarding-shell`)
 - **Existing Product Features Enhanced:** **REQ-1 (Service): Core Employee Directory & Lifecycle API** (`req-1-service-core-employee-directory-lifecycle-api`)
-- **Custom Workspace Deliverables:** `1` documentation artifact(s), `0` committed/code file(s) · Specification & Working-Branch Artifacts Verified
+- **Custom Workspace Deliverables:** `3` documentation artifact(s), `13` committed/code file(s) · Maven Compile `PASSED`, JUnit 5 Tests `0/0`
 

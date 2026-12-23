@@ -1,7 +1,7 @@
 # Database & Persistence Technical Documentation: Employee Management System
 
 - **Persistence Engine:** REST / OpenAPI + TanStack Query Cache
-- **Active JPA Entities:** 9
+- **Active JPA Entities:** 12
 
 ## 1. Entity-Relationship Diagram
 ```mermaid
@@ -93,6 +93,35 @@ erDiagram
     string summary
     EntityLifecycleStatus status
   }
+  REQ2WEBEMPLOYEEDIRECTORYONBOARDINGSHELLRECORD {
+    string id
+    string name
+    string title
+    string slug
+    string domainSlug
+    string taxId
+    string adminEmail
+    EntityLifecycleStatus status
+    string summary
+    string description
+    string createdAt
+    string updatedAt
+  }
+  REQ2WEBEMPLOYEEDIRECTORYONBOARDINGSHELLCREATEPAYLOAD {
+    string name
+    string title
+    string slug
+    string domainSlug
+    string taxId
+    string adminEmail
+    string summary
+    EntityLifecycleStatus status
+  }
+  REQ2WEBEMPLOYEEDIRECTORYONBOARDINGSHELLPROPS {
+    string endpointPath
+    UserRole activeRole
+    boolean workspaceLocked
+  }
 ```
 
 ## 2. Entity Attribute Specifications
@@ -182,4 +211,33 @@ erDiagram
 - **`adminEmail`** (`string`)
 - **`summary`** (`string`)
 - **`status`** (`EntityLifecycleStatus`)
+
+### `Req2WebEmployeeDirectoryOnboardingShellRecord`
+- **`id`** (`string`)
+- **`name`** (`string`)
+- **`title`** (`string`)
+- **`slug`** (`string`)
+- **`domainSlug`** (`string`)
+- **`taxId`** (`string`)
+- **`adminEmail`** (`string`)
+- **`status`** (`EntityLifecycleStatus`)
+- **`summary`** (`string`)
+- **`description`** (`string`)
+- **`createdAt`** (`string`)
+- **`updatedAt`** (`string`)
+
+### `Req2WebEmployeeDirectoryOnboardingShellCreatePayload`
+- **`name`** (`string`)
+- **`title`** (`string`)
+- **`slug`** (`string`)
+- **`domainSlug`** (`string`)
+- **`taxId`** (`string`)
+- **`adminEmail`** (`string`)
+- **`summary`** (`string`)
+- **`status`** (`EntityLifecycleStatus`)
+
+### `Req2WebEmployeeDirectoryOnboardingShellProps`
+- **`endpointPath`** (`string`)
+- **`activeRole`** (`UserRole`)
+- **`workspaceLocked`** (`boolean`)
 
