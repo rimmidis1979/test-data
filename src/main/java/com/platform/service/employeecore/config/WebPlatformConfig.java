@@ -22,7 +22,7 @@ public class WebPlatformConfig implements WebMvcConfigurer {
                 .allowedOriginPatterns("*")
                 .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD")
                 .allowedHeaders("*")
-                .exposedHeaders("Location", "Content-Type")
+                .exposedHeaders("Location", "Content-Type", "X-Tenant-ID")
                 .maxAge(3600);
     }
 

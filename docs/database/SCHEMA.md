@@ -1,11 +1,13 @@
 # Database & Persistence Technical Documentation: Employee Management System
 
 - **Persistence Engine:** PostgreSQL + Spring Data JPA + TanStack Query
-- **Active JPA Entities:** 8
+- **Active JPA Entities:** 9
 
 ## 1. Entity-Relationship Diagram
 ```mermaid
 erDiagram
+  APPLICATION {
+  }
   EMPLOYEE {
     Long id
     String employeeCode
@@ -80,6 +82,8 @@ erDiagram
 ```
 
 ## 2. Entity Attribute Specifications
+### `Application`
+
 ### `Employee`
 - **`id`** (`Long`)
 - **`employeeCode`** (`String`)
