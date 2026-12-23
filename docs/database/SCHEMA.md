@@ -6,8 +6,6 @@
 ## 1. Entity-Relationship Diagram
 ```mermaid
 erDiagram
-  APPLICATION {
-  }
   EMPLOYEE {
     Long id
     String employeeCode
@@ -16,11 +14,18 @@ erDiagram
     String status
     Boolean isDeleted
   }
+  APPLICATION {
+  }
   TANSTACKQUERYFNCONTEXTLIKE {
     readonlyunknown[] queryKey
     AbortSignal signal
   }
   REQ2WEBEMPLOYEEDIRECTORYONBOARDINGSHELLPROPS {
+    string endpointPath
+    UserRole activeRole
+    boolean workspaceLocked
+  }
+  REQ8WEBDELETEACTIONCONFIRMATIONMODALERRORHVIEWPROPS {
     string endpointPath
     UserRole activeRole
     boolean workspaceLocked
@@ -127,16 +132,9 @@ erDiagram
     string summary
     EntityLifecycleStatus status
   }
-  REQ8WEBDELETEACTIONCONFIRMATIONMODALERRORHVIEWPROPS {
-    string endpointPath
-    UserRole activeRole
-    boolean workspaceLocked
-  }
 ```
 
 ## 2. Entity Attribute Specifications
-### `Application`
-
 ### `Employee`
 - **`id`** (`Long`)
 - **`employeeCode`** (`String`)
@@ -145,11 +143,18 @@ erDiagram
 - **`status`** (`String`)
 - **`isDeleted`** (`Boolean`)
 
+### `Application`
+
 ### `TanStackQueryFnContextLike`
 - **`queryKey`** (`readonlyunknown[]`)
 - **`signal`** (`AbortSignal`)
 
 ### `Req2WebEmployeeDirectoryOnboardingShellProps`
+- **`endpointPath`** (`string`)
+- **`activeRole`** (`UserRole`)
+- **`workspaceLocked`** (`boolean`)
+
+### `Req8WebDeleteActionConfirmationModalErrorHViewProps`
 - **`endpointPath`** (`string`)
 - **`activeRole`** (`UserRole`)
 - **`workspaceLocked`** (`boolean`)
@@ -255,9 +260,4 @@ erDiagram
 - **`adminEmail`** (`string`)
 - **`summary`** (`string`)
 - **`status`** (`EntityLifecycleStatus`)
-
-### `Req8WebDeleteActionConfirmationModalErrorHViewProps`
-- **`endpointPath`** (`string`)
-- **`activeRole`** (`UserRole`)
-- **`workspaceLocked`** (`boolean`)
 
