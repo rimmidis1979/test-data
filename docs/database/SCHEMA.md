@@ -1,7 +1,7 @@
 # Database & Persistence Technical Documentation: Employee Management System
 
 - **Persistence Engine:** PostgreSQL + Spring Data JPA + TanStack Query
-- **Active JPA Entities:** 1
+- **Active JPA Entities:** 8
 
 ## 1. Entity-Relationship Diagram
 ```mermaid
@@ -14,6 +14,69 @@ erDiagram
     String status
     Boolean isDeleted
   }
+  TANSTACKQUERYFNCONTEXTLIKE {
+    readonlyunknown[] queryKey
+    AbortSignal signal
+  }
+  REQ2WEBEMPLOYEEDIRECTORYONBOARDINGSHELLPROPS {
+    string endpointPath
+    UserRole activeRole
+    boolean workspaceLocked
+  }
+  BASEDOMAINRECORD {
+    string id
+    string name
+    string title
+    string slug
+    string domainSlug
+    string taxId
+    string adminEmail
+    EntityLifecycleStatus status
+    string summary
+    string description
+    string createdAt
+    string updatedAt
+  }
+  BASECREATEPAYLOAD {
+    string name
+    string title
+    string slug
+    string domainSlug
+    string taxId
+    string adminEmail
+    string summary
+    EntityLifecycleStatus status
+  }
+  APIPROBLEMDETAIL {
+    string title
+    string detail
+    string message
+    number status
+  }
+  REQ2WEBEMPLOYEEDIRECTORYONBOARDINGSHELLRECORD {
+    string id
+    string name
+    string title
+    string slug
+    string domainSlug
+    string taxId
+    string adminEmail
+    EntityLifecycleStatus status
+    string summary
+    string description
+    string createdAt
+    string updatedAt
+  }
+  REQ2WEBEMPLOYEEDIRECTORYONBOARDINGSHELLCREATEPAYLOAD {
+    string name
+    string title
+    string slug
+    string domainSlug
+    string taxId
+    string adminEmail
+    string summary
+    EntityLifecycleStatus status
+  }
 ```
 
 ## 2. Entity Attribute Specifications
@@ -24,4 +87,67 @@ erDiagram
 - **`email`** (`String`)
 - **`status`** (`String`)
 - **`isDeleted`** (`Boolean`)
+
+### `TanStackQueryFnContextLike`
+- **`queryKey`** (`readonlyunknown[]`)
+- **`signal`** (`AbortSignal`)
+
+### `Req2WebEmployeeDirectoryOnboardingShellProps`
+- **`endpointPath`** (`string`)
+- **`activeRole`** (`UserRole`)
+- **`workspaceLocked`** (`boolean`)
+
+### `BaseDomainRecord`
+- **`id`** (`string`)
+- **`name`** (`string`)
+- **`title`** (`string`)
+- **`slug`** (`string`)
+- **`domainSlug`** (`string`)
+- **`taxId`** (`string`)
+- **`adminEmail`** (`string`)
+- **`status`** (`EntityLifecycleStatus`)
+- **`summary`** (`string`)
+- **`description`** (`string`)
+- **`createdAt`** (`string`)
+- **`updatedAt`** (`string`)
+
+### `BaseCreatePayload`
+- **`name`** (`string`)
+- **`title`** (`string`)
+- **`slug`** (`string`)
+- **`domainSlug`** (`string`)
+- **`taxId`** (`string`)
+- **`adminEmail`** (`string`)
+- **`summary`** (`string`)
+- **`status`** (`EntityLifecycleStatus`)
+
+### `ApiProblemDetail`
+- **`title`** (`string`)
+- **`detail`** (`string`)
+- **`message`** (`string`)
+- **`status`** (`number`)
+
+### `Req2WebEmployeeDirectoryOnboardingShellRecord`
+- **`id`** (`string`)
+- **`name`** (`string`)
+- **`title`** (`string`)
+- **`slug`** (`string`)
+- **`domainSlug`** (`string`)
+- **`taxId`** (`string`)
+- **`adminEmail`** (`string`)
+- **`status`** (`EntityLifecycleStatus`)
+- **`summary`** (`string`)
+- **`description`** (`string`)
+- **`createdAt`** (`string`)
+- **`updatedAt`** (`string`)
+
+### `Req2WebEmployeeDirectoryOnboardingShellCreatePayload`
+- **`name`** (`string`)
+- **`title`** (`string`)
+- **`slug`** (`string`)
+- **`domainSlug`** (`string`)
+- **`taxId`** (`string`)
+- **`adminEmail`** (`string`)
+- **`summary`** (`string`)
+- **`status`** (`EntityLifecycleStatus`)
 
