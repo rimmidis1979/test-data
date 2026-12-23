@@ -1,0 +1,22 @@
+{
+  "runId" : "run-7678b957",
+  "mode" : "GREENFIELD_SYNTHESIS",
+  "serviceName" : "employee-management-system",
+  "packageBase" : "com.platform.service.employeecore",
+  "primaryEntity" : "Employee",
+  "database" : "h2",
+  "specJobId" : "spec-run-7678b957-employee-management-system",
+  "orchestrationId" : "b7e40643-e48d-4572-b174-10ddc161ed1b",
+  "codegenWorkspaceId" : "bbcff527-3c35-435c-8da3-87adc56c2051",
+  "codegenStatus" : "COMPLETED",
+  "compilerSuccess" : true,
+  "compilerExitCode" : 0,
+  "testsRun" : 10,
+  "testsPassed" : 10,
+  "testsFailed" : 0,
+  "testsErrors" : 0,
+  "generatedJavaFiles" : 18,
+  "generatedTestFiles" : 2,
+  "durationMs" : 42610,
+  "verifiedAt" : "2026-12-23T15:19:01.726613259Z"
+}
