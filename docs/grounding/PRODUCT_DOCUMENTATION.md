@@ -4,8 +4,8 @@
 - **Product Slug:** `employee-management-system`
 - **Technology Stack:** Java 21 + TypeScript 5.x · Spring Boot 3.4 + React 19 + Vite · PostgreSQL + Spring Data JPA + TanStack Query · Maven + Vite + JUnit 5 / Vitest
 - **Repository & Grounding Branch:** `https://github.com/rimmidis1979/test-data.git` (branch `grounding` @ `7b0fb8ef`)
-- **Total Grounded Product Features:** 4
-- **Requirements Developed via Child Custom Workspaces:** 4
+- **Total Grounded Product Features:** 3
+- **Requirements Developed via Child Custom Workspaces:** 3
 
 ## 2. Living Product Feature Catalog (Baseline + Custom Workspace Additions)
 - **REQ-1 (Service): Core Employee Directory & Lifecycle API** (`req-1-service-core-employee-directory-lifecycle-api` · `GROUNDED`) — _REST API_
@@ -32,12 +32,6 @@ Given an EMPLOYEE role, When /employees loads without admin privileges, Then mut
 Given a 409 Conflict on duplicate email, When submitting the onboarding drawer, Then display an inline conflict error without losing form input.
 
 Given a tenant switch, When the view updates, Then TanStack Query cache is cleared before fetching the new tenant's directory.
-- **REQ-3 Provide delete button capability** (`req-3-provide-delete-button-capability` · `GROUNDED`) — _REST API, Validation_
-  Provide delete icon next to employee so it can call service api to delete the employee from database
-
-Target Layer: WEB_UI_LAYER
-Which architecture layer should this Requirement Workspace implement? Web Layer — Frontend Web Application (React 19 / TypeScript SPA consuming Backend APIs)
-Which REST API endpoints, validation constraints, or UI behaviors should be enforced? (Existing Service endpoints discovered: /api/v1/employees, /api/v1/employees/{id}) Full CRUD operations with input validation & RFC 7807 error handling
 - **REQ-7 (Service): Soft-Delete & Retention API (employee-core-service)** (`req-7-service-soft-delete-retention-api-employee-core-service` · `GROUNDED`) — _REST API, Persistence, Audit & Telemetry_
   Project: employee-core-service (ECS-104) | Extends: REQ-1, REQ-3, REQ-5
 
@@ -128,15 +122,4 @@ Given a duplicate retry with the same Idempotency-Key, When called again, Then r
 - **New Features Added to Product:** **REQ-7 (Service): Soft-Delete & Retention API (employee-core-service)** (`req-7-service-soft-delete-retention-api-employee-core-service`)
 - **Existing Product Features Enhanced:** **REQ-1 (Service): Core Employee Directory & Lifecycle API** (`req-1-service-core-employee-directory-lifecycle-api`), **REQ-2 (Web): Employee Directory & Onboarding Shell** (`req-2-web-employee-directory-onboarding-shell`)
 - **Custom Workspace Deliverables:** `3` documentation artifact(s), `31` committed/code file(s) · Maven Compile `PASSED`, JUnit 5 Tests `10/10`
-
-### Requirement 4 — REQ-3 Provide delete button capability (Custom Workspace `req-3-provide-delete-button-capability`)
-- **Requirement Objective:** Provide delete icon next to employee so it can call service api to delete the employee from database
-
-Target Layer: WEB_UI_LAYER
-Which architecture layer should this Requirement Workspace implement? Web Layer — Frontend Web Application (React 19 / TypeScript SPA consuming Backend APIs)
-Which REST API endpoints, validation constraints, or UI behaviors should be enforced? (Existing Service endpoints discovered: /api/v1/employees, /api/v1/employees/{id}) Full CRUD operations with input validation & RFC 7807 error handling
-- **Delivery Status & Git Lineage:** `COMPLETED` on branch `feat/employee-management-system-req-3-provide-delete-button-capability` (`pending`)
-- **New Features Added to Product:** **REQ-3 Provide delete button capability** (`req-3-provide-delete-button-capability`)
-- **Existing Product Features Enhanced:** **REQ-1 (Service): Core Employee Directory & Lifecycle API** (`req-1-service-core-employee-directory-lifecycle-api`), **REQ-7 (Service): Soft-Delete & Retention API (employee-core-service)** (`req-7-service-soft-delete-retention-api-employee-core-service`), **REQ-2 (Web): Employee Directory & Onboarding Shell** (`req-2-web-employee-directory-onboarding-shell`)
-- **Custom Workspace Deliverables:** `3` documentation artifact(s), `14` committed/code file(s) · Maven Compile `PASSED`, JUnit 5 Tests `0/0`
 
