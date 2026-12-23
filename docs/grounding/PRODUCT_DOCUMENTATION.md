@@ -4,8 +4,8 @@
 - **Product Slug:** `employee-management-system`
 - **Technology Stack:** Java 21 + TypeScript 5.x · Spring Boot 3.4 + React 19 + Vite · PostgreSQL + Spring Data JPA + TanStack Query · Maven + Vite + JUnit 5 / Vitest
 - **Repository & Grounding Branch:** `https://github.com/rimmidis1979/test-data.git` (branch `grounding` @ `7b0fb8ef`)
-- **Total Grounded Product Features:** 3
-- **Requirements Developed via Child Custom Workspaces:** 3
+- **Total Grounded Product Features:** 4
+- **Requirements Developed via Child Custom Workspaces:** 4
 
 ## 2. Living Product Feature Catalog (Baseline + Custom Workspace Additions)
 - **REQ-1 (Service): Core Employee Directory & Lifecycle API** (`req-1-service-core-employee-directory-lifecycle-api` · `GROUNDED`) — _REST API_
@@ -58,6 +58,30 @@ Given a Tenant A token with X-Tenant-ID set to Tenant B, When DELETE /api/v1/emp
 Given a SUSPENDED tenant, When DELETE /api/v1/employees/{id} is called, Then return 423 Locked (TENANT_SUSPENDED).
 
 Given a duplicate retry with the same Idempotency-Key, When called again, Then return the original outcome without duplicating employee_audit_logs entries.
+- **REQ-8 (Web): Delete Action, Confirmation Modal & Error Handling** (`req-8-web-delete-action-confirmation-modal-error-handling` · `GROUNDED`) — _REST API, Validation, Audit & Telemetry_
+  Project: employee-portal-web (EPW-204) | Extends: REQ-2, REQ-6, Integrates: REQ-7
+
+Requirement: Add a role-guarded Delete action on employee directory rows and profile headers, backed by a confirmation modal (requiring typed confirmation or explicit reason), Idempotency-Key mutation headers, TanStack Query cache invalidation/removal, and explicit 403 / 409 / 423 error handling.
+
+UI & Integration Contract:
+
+<RoleGuard allowedRoles="['TENANT_ADMIN','HR_MANAGER']"/> hides or disables the Delete button for LINE_MANAGER and EMPLOYEE.
+
+Disable Delete when tenant_status === 'SUSPENDED' and render TenantLockBanner on 423 Locked.
+
+Hook useDeleteEmployee() sends DELETE /api/v1/employees/{id} with X-Tenant-ID and crypto.randomUUID() Idempotency-Key, then invalidates ['employees', tenantId] and removes ['employee', tenantId, id].
+
+Include an optional Show archived toggle (includeDeleted=true) for TENANT_ADMIN / HR_MANAGER with an Archived badge and read-only audit access.
+
+Acceptance Criteria:
+
+Given an HR_MANAGER on /employees, When clicking Delete on an employee row, Then open a confirmation modal explaining that the record will be archived (soft-deleted) with audit history preserved.
+
+Given the user confirms deletion, When DELETE /api/v1/employees/{id} succeeds, Then remove the row from the active directory list, invalidate TanStack Query caches, and show a toast confirmation.
+
+Given the backend returns 409 Conflict (ACTIVE_PAYROLL_OR_SHIFT_LOCK), When the mutation settles, Then display the blocker reason inside the modal without removing the employee from the list.
+
+Given a 403 Forbidden or 423 Locked response, When handled by the interceptor/UI, Then surface the Access Denied boundary or read-only lock banner with zero stale data leakage.
 
 ## 3. Product Evolution by Requirement (How Each Custom Workspace Evolved the Product)
 ### Requirement 1 — REQ-1 (Service): Core Employee Directory & Lifecycle API (Custom Workspace `req-1-service-core-employee-directory-lifecycle-api`)
@@ -118,8 +142,37 @@ Given a Tenant A token with X-Tenant-ID set to Tenant B, When DELETE /api/v1/emp
 Given a SUSPENDED tenant, When DELETE /api/v1/employees/{id} is called, Then return 423 Locked (TENANT_SUSPENDED).
 
 Given a duplicate retry with the same Idempotency-Key, When called again, Then return the original outcome without duplicating employee_audit_logs entries.
-- **Delivery Status & Git Lineage:** `COMPLETED` on branch `feat/employee-management-system-req-7-service-soft-delete-retention-api-employee-core-service` (`pending`)
+- **Delivery Status & Git Lineage:** `COMPLETED` on branch `feat/employee-management-system-req-7-service-soft-delete-retention-api-employee-core-service` (`206607e7`)
 - **New Features Added to Product:** **REQ-7 (Service): Soft-Delete & Retention API (employee-core-service)** (`req-7-service-soft-delete-retention-api-employee-core-service`)
 - **Existing Product Features Enhanced:** **REQ-1 (Service): Core Employee Directory & Lifecycle API** (`req-1-service-core-employee-directory-lifecycle-api`), **REQ-2 (Web): Employee Directory & Onboarding Shell** (`req-2-web-employee-directory-onboarding-shell`)
-- **Custom Workspace Deliverables:** `3` documentation artifact(s), `21` committed/code file(s) · Maven Compile `PASSED`, JUnit 5 Tests `10/10`
+- **Custom Workspace Deliverables:** `3` documentation artifact(s), `31` committed/code file(s) · Maven Compile `PASSED`, JUnit 5 Tests `10/10`
+
+### Requirement 4 — REQ-8 (Web): Delete Action, Confirmation Modal & Error Handling (Custom Workspace `req-8-web-delete-action-confirmation-modal-error-handling`)
+- **Requirement Objective:** Project: employee-portal-web (EPW-204) | Extends: REQ-2, REQ-6, Integrates: REQ-7
+
+Requirement: Add a role-guarded Delete action on employee directory rows and profile headers, backed by a confirmation modal (requiring typed confirmation or explicit reason), Idempotency-Key mutation headers, TanStack Query cache invalidation/removal, and explicit 403 / 409 / 423 error handling.
+
+UI & Integration Contract:
+
+<RoleGuard allowedRoles="['TENANT_ADMIN','HR_MANAGER']"/> hides or disables the Delete button for LINE_MANAGER and EMPLOYEE.
+
+Disable Delete when tenant_status === 'SUSPENDED' and render TenantLockBanner on 423 Locked.
+
+Hook useDeleteEmployee() sends DELETE /api/v1/employees/{id} with X-Tenant-ID and crypto.randomUUID() Idempotency-Key, then invalidates ['employees', tenantId] and removes ['employee', tenantId, id].
+
+Include an optional Show archived toggle (includeDeleted=true) for TENANT_ADMIN / HR_MANAGER with an Archived badge and read-only audit access.
+
+Acceptance Criteria:
+
+Given an HR_MANAGER on /employees, When clicking Delete on an employee row, Then open a confirmation modal explaining that the record will be archived (soft-deleted) with audit history preserved.
+
+Given the user confirms deletion, When DELETE /api/v1/employees/{id} succeeds, Then remove the row from the active directory list, invalidate TanStack Query caches, and show a toast confirmation.
+
+Given the backend returns 409 Conflict (ACTIVE_PAYROLL_OR_SHIFT_LOCK), When the mutation settles, Then display the blocker reason inside the modal without removing the employee from the list.
+
+Given a 403 Forbidden or 423 Locked response, When handled by the interceptor/UI, Then surface the Access Denied boundary or read-only lock banner with zero stale data leakage.
+- **Delivery Status & Git Lineage:** `COMPLETED` on branch `feat/employee-management-system-req-8-web-delete-action-confirmation-modal-error-handling` (`pending`)
+- **New Features Added to Product:** **REQ-8 (Web): Delete Action, Confirmation Modal & Error Handling** (`req-8-web-delete-action-confirmation-modal-error-handling`)
+- **Existing Product Features Enhanced:** **REQ-7 (Service): Soft-Delete & Retention API (employee-core-service)** (`req-7-service-soft-delete-retention-api-employee-core-service`), **REQ-2 (Web): Employee Directory & Onboarding Shell** (`req-2-web-employee-directory-onboarding-shell`), **REQ-1 (Service): Core Employee Directory & Lifecycle API** (`req-1-service-core-employee-directory-lifecycle-api`)
+- **Custom Workspace Deliverables:** `3` documentation artifact(s), `13` committed/code file(s) · Maven Compile `PASSED`, JUnit 5 Tests `0/0`
 

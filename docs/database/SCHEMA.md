@@ -1,7 +1,7 @@
 # Database & Persistence Technical Documentation: Employee Management System
 
 - **Persistence Engine:** PostgreSQL + Spring Data JPA + TanStack Query
-- **Active JPA Entities:** 9
+- **Active JPA Entities:** 14
 
 ## 1. Entity-Relationship Diagram
 ```mermaid
@@ -79,6 +79,59 @@ erDiagram
     string summary
     EntityLifecycleStatus status
   }
+  REQ8WEBDELETEACTIONCONFIRMATIONMODALERRORHVIEWRECORD {
+    string id
+    string name
+    string title
+    string slug
+    string domainSlug
+    string taxId
+    string adminEmail
+    EntityLifecycleStatus status
+    string summary
+    string description
+    string createdAt
+    string updatedAt
+  }
+  REQ8WEBDELETEACTIONCONFIRMATIONMODALERRORHVIEWCREATEPAYLOAD {
+    string name
+    string title
+    string slug
+    string domainSlug
+    string taxId
+    string adminEmail
+    string summary
+    EntityLifecycleStatus status
+  }
+  REQ8WEBDELETEACTIONCONFIRMATIONMODALERRORHRECORD {
+    string id
+    string name
+    string title
+    string slug
+    string domainSlug
+    string taxId
+    string adminEmail
+    EntityLifecycleStatus status
+    string summary
+    string description
+    string createdAt
+    string updatedAt
+  }
+  REQ8WEBDELETEACTIONCONFIRMATIONMODALERRORHCREATEPAYLOAD {
+    string name
+    string title
+    string slug
+    string domainSlug
+    string taxId
+    string adminEmail
+    string summary
+    EntityLifecycleStatus status
+  }
+  REQ8WEBDELETEACTIONCONFIRMATIONMODALERRORHVIEWPROPS {
+    string endpointPath
+    UserRole activeRole
+    boolean workspaceLocked
+  }
 ```
 
 ## 2. Entity Attribute Specifications
@@ -154,4 +207,57 @@ erDiagram
 - **`adminEmail`** (`string`)
 - **`summary`** (`string`)
 - **`status`** (`EntityLifecycleStatus`)
+
+### `Req8WebDeleteActionConfirmationModalErrorHViewRecord`
+- **`id`** (`string`)
+- **`name`** (`string`)
+- **`title`** (`string`)
+- **`slug`** (`string`)
+- **`domainSlug`** (`string`)
+- **`taxId`** (`string`)
+- **`adminEmail`** (`string`)
+- **`status`** (`EntityLifecycleStatus`)
+- **`summary`** (`string`)
+- **`description`** (`string`)
+- **`createdAt`** (`string`)
+- **`updatedAt`** (`string`)
+
+### `Req8WebDeleteActionConfirmationModalErrorHViewCreatePayload`
+- **`name`** (`string`)
+- **`title`** (`string`)
+- **`slug`** (`string`)
+- **`domainSlug`** (`string`)
+- **`taxId`** (`string`)
+- **`adminEmail`** (`string`)
+- **`summary`** (`string`)
+- **`status`** (`EntityLifecycleStatus`)
+
+### `Req8WebDeleteActionConfirmationModalErrorHRecord`
+- **`id`** (`string`)
+- **`name`** (`string`)
+- **`title`** (`string`)
+- **`slug`** (`string`)
+- **`domainSlug`** (`string`)
+- **`taxId`** (`string`)
+- **`adminEmail`** (`string`)
+- **`status`** (`EntityLifecycleStatus`)
+- **`summary`** (`string`)
+- **`description`** (`string`)
+- **`createdAt`** (`string`)
+- **`updatedAt`** (`string`)
+
+### `Req8WebDeleteActionConfirmationModalErrorHCreatePayload`
+- **`name`** (`string`)
+- **`title`** (`string`)
+- **`slug`** (`string`)
+- **`domainSlug`** (`string`)
+- **`taxId`** (`string`)
+- **`adminEmail`** (`string`)
+- **`summary`** (`string`)
+- **`status`** (`EntityLifecycleStatus`)
+
+### `Req8WebDeleteActionConfirmationModalErrorHViewProps`
+- **`endpointPath`** (`string`)
+- **`activeRole`** (`UserRole`)
+- **`workspaceLocked`** (`boolean`)
 

@@ -73,3 +73,59 @@ export interface Req2WebEmployeeDirectoryOnboardingShellCreatePayload {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   [key: string]: any;
 }
+export interface Req8WebDeleteActionConfirmationModalErrorHViewRecord {
+  id: string;
+  name?: string;
+  title?: string;
+  slug?: string;
+  domainSlug?: string;
+  taxId?: string;
+  adminEmail?: string;
+  status?: EntityLifecycleStatus;
+  summary?: string;
+  description?: string;
+  createdAt?: string;
+  updatedAt?: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  [key: string]: any;
+}
+export interface Req8WebDeleteActionConfirmationModalErrorHViewCreatePayload {
+  name?: string;
+  title?: string;
+  slug?: string;
+  domainSlug?: string;
+  taxId?: string;
+  adminEmail?: string;
+  summary?: string;
+  status?: EntityLifecycleStatus;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  [key: string]: any;
+}
+export interface Req8WebDeleteActionConfirmationModalErrorHRecord {
+  id: string;
+  name?: string;
+  title?: string;
+  slug?: string;
+  domainSlug?: string;
+  taxId?: string;
+  adminEmail?: string;
+  status?: EntityLifecycleStatus;
+  summary?: string;
+  description?: string;
+  createdAt?: string;
+  updatedAt?: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  [key: string]: any;
+}
+export interface Req8WebDeleteActionConfirmationModalErrorHCreatePayload {
+  name?: string;
+  title?: string;
+  slug?: string;
+  domainSlug?: string;
+  taxId?: string;
+  adminEmail?: string;
+  summary?: string;
+  status?: EntityLifecycleStatus;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  [key: string]: any;
+}
