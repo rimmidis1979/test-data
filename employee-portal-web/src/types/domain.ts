@@ -129,3 +129,59 @@ export interface Req8WebDeleteActionConfirmationModalErrorHCreatePayload {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   [key: string]: any;
 }
+export interface Req3ProvideDeleteButtonCapabilityViewRecord {
+  id: string;
+  name?: string;
+  title?: string;
+  slug?: string;
+  domainSlug?: string;
+  taxId?: string;
+  adminEmail?: string;
+  status?: EntityLifecycleStatus;
+  summary?: string;
+  description?: string;
+  createdAt?: string;
+  updatedAt?: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  [key: string]: any;
+}
+export interface Req3ProvideDeleteButtonCapabilityViewCreatePayload {
+  name?: string;
+  title?: string;
+  slug?: string;
+  domainSlug?: string;
+  taxId?: string;
+  adminEmail?: string;
+  summary?: string;
+  status?: EntityLifecycleStatus;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  [key: string]: any;
+}
+export interface Req3ProvideDeleteButtonCapabilityRecord {
+  id: string;
+  name?: string;
+  title?: string;
+  slug?: string;
+  domainSlug?: string;
+  taxId?: string;
+  adminEmail?: string;
+  status?: EntityLifecycleStatus;
+  summary?: string;
+  description?: string;
+  createdAt?: string;
+  updatedAt?: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  [key: string]: any;
+}
+export interface Req3ProvideDeleteButtonCapabilityCreatePayload {
+  name?: string;
+  title?: string;
+  slug?: string;
+  domainSlug?: string;
+  taxId?: string;
+  adminEmail?: string;
+  summary?: string;
+  status?: EntityLifecycleStatus;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  [key: string]: any;
+}

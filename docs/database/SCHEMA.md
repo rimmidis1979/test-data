@@ -1,7 +1,7 @@
 # Database & Persistence Technical Documentation: Employee Management System
 
 - **Persistence Engine:** PostgreSQL + Spring Data JPA + TanStack Query
-- **Active JPA Entities:** 14
+- **Active JPA Entities:** 19
 
 ## 1. Entity-Relationship Diagram
 ```mermaid
@@ -132,6 +132,62 @@ erDiagram
     string summary
     EntityLifecycleStatus status
   }
+  REQ3PROVIDEDELETEBUTTONCAPABILITYVIEWRECORD {
+    string id
+    string name
+    string title
+    string slug
+    string domainSlug
+    string taxId
+    string adminEmail
+    EntityLifecycleStatus status
+    string summary
+    string description
+    string createdAt
+    string updatedAt
+  }
+  REQ3PROVIDEDELETEBUTTONCAPABILITYVIEWCREATEPAYLOAD {
+    string name
+    string title
+    string slug
+    string domainSlug
+    string taxId
+    string adminEmail
+    string summary
+    EntityLifecycleStatus status
+  }
+  REQ3PROVIDEDELETEBUTTONCAPABILITYRECORD {
+    string id
+    string name
+    string title
+    string slug
+    string domainSlug
+    string taxId
+    string adminEmail
+    EntityLifecycleStatus status
+    string summary
+    string description
+    string createdAt
+    string updatedAt
+  }
+  REQ3PROVIDEDELETEBUTTONCAPABILITYCREATEPAYLOAD {
+    string name
+    string title
+    string slug
+    string domainSlug
+    string taxId
+    string adminEmail
+    string summary
+    EntityLifecycleStatus status
+  }
+  REQ3PROVIDEDELETEBUTTONCAPABILITYVIEWPROPS {
+    string endpointPath
+    UserRole activeRole
+    boolean workspaceLocked
+    string employeeId
+    string employeeName
+    'ACTIVE'|'SUSPENDED'|string tenantStatus
+  }
 ```
 
 ## 2. Entity Attribute Specifications
@@ -260,4 +316,60 @@ erDiagram
 - **`adminEmail`** (`string`)
 - **`summary`** (`string`)
 - **`status`** (`EntityLifecycleStatus`)
+
+### `Req3ProvideDeleteButtonCapabilityViewRecord`
+- **`id`** (`string`)
+- **`name`** (`string`)
+- **`title`** (`string`)
+- **`slug`** (`string`)
+- **`domainSlug`** (`string`)
+- **`taxId`** (`string`)
+- **`adminEmail`** (`string`)
+- **`status`** (`EntityLifecycleStatus`)
+- **`summary`** (`string`)
+- **`description`** (`string`)
+- **`createdAt`** (`string`)
+- **`updatedAt`** (`string`)
+
+### `Req3ProvideDeleteButtonCapabilityViewCreatePayload`
+- **`name`** (`string`)
+- **`title`** (`string`)
+- **`slug`** (`string`)
+- **`domainSlug`** (`string`)
+- **`taxId`** (`string`)
+- **`adminEmail`** (`string`)
+- **`summary`** (`string`)
+- **`status`** (`EntityLifecycleStatus`)
+
+### `Req3ProvideDeleteButtonCapabilityRecord`
+- **`id`** (`string`)
+- **`name`** (`string`)
+- **`title`** (`string`)
+- **`slug`** (`string`)
+- **`domainSlug`** (`string`)
+- **`taxId`** (`string`)
+- **`adminEmail`** (`string`)
+- **`status`** (`EntityLifecycleStatus`)
+- **`summary`** (`string`)
+- **`description`** (`string`)
+- **`createdAt`** (`string`)
+- **`updatedAt`** (`string`)
+
+### `Req3ProvideDeleteButtonCapabilityCreatePayload`
+- **`name`** (`string`)
+- **`title`** (`string`)
+- **`slug`** (`string`)
+- **`domainSlug`** (`string`)
+- **`taxId`** (`string`)
+- **`adminEmail`** (`string`)
+- **`summary`** (`string`)
+- **`status`** (`EntityLifecycleStatus`)
+
+### `Req3ProvideDeleteButtonCapabilityViewProps`
+- **`endpointPath`** (`string`)
+- **`activeRole`** (`UserRole`)
+- **`workspaceLocked`** (`boolean`)
+- **`employeeId`** (`string`)
+- **`employeeName`** (`string`)
+- **`tenantStatus`** (`'ACTIVE'|'SUSPENDED'|string`)
 

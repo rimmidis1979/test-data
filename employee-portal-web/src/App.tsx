@@ -4,6 +4,7 @@ import { Lock, Unlock } from 'lucide-react';
 import type { UserRole } from './types/domain';
 import { Req2WebEmployeeDirectoryOnboardingShell } from './components/Req2WebEmployeeDirectoryOnboardingShell';
 import { Req8WebDeleteActionConfirmationModalErrorHView } from './components/Req8WebDeleteActionConfirmationModalErrorHView';
+import { Req3ProvideDeleteButtonCapabilityView } from './components/Req3ProvideDeleteButtonCapabilityView';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -15,8 +16,8 @@ const queryClient = new QueryClient({
 });
 
 export const App: React.FC = () => {
-  const [activeView, setActiveView] = useState<string>('Req8WebDeleteActionConfirmationModalErrorHView');
-  const [activeRole, setActiveRole] = useState<UserRole | undefined>('TENANT_ADMIN');
+  const [activeView, setActiveView] = useState<string>('Req3ProvideDeleteButtonCapabilityView');
+  const [activeRole, setActiveRole] = useState<UserRole | undefined>('HR_MANAGER');
   const [workspaceLocked, setWorkspaceLocked] = useState<boolean>(false);
 
   return (
@@ -28,6 +29,7 @@ export const App: React.FC = () => {
             <div className="flex flex-wrap items-center gap-1">
               <button type="button" onClick={() => setActiveView('Req2WebEmployeeDirectoryOnboardingShell')} className={`px-3 py-1.5 text-xs font-medium rounded-md ${activeView === 'Req2WebEmployeeDirectoryOnboardingShell' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}`}>Req2WebEmployeeDirectoryOnboardingShell</button>
               <button type="button" onClick={() => setActiveView('Req8WebDeleteActionConfirmationModalErrorHView')} className={`px-3 py-1.5 text-xs font-medium rounded-md ${activeView === 'Req8WebDeleteActionConfirmationModalErrorHView' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}`}>Req8WebDeleteActionConfirmationModalErrorHView</button>
+              <button type="button" onClick={() => setActiveView('Req3ProvideDeleteButtonCapabilityView')} className={`px-3 py-1.5 text-xs font-medium rounded-md ${activeView === 'Req3ProvideDeleteButtonCapabilityView' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}`}>Req3ProvideDeleteButtonCapabilityView</button>
             </div>
           </div>
           <div className="flex items-center gap-2.5 text-xs">
@@ -39,8 +41,8 @@ export const App: React.FC = () => {
                 onChange={(e) => setActiveRole(e.target.value as UserRole)}
                 className="px-2 py-1 border border-slate-300 rounded bg-white font-mono text-xs"
               >
-                <option value="TENANT_ADMIN">TENANT_ADMIN</option>
                 <option value="HR_MANAGER">HR_MANAGER</option>
+                <option value="TENANT_ADMIN">TENANT_ADMIN</option>
                 <option value="LINE_MANAGER">LINE_MANAGER</option>
                 <option value="PLATFORM_SUPER_ADMIN">PLATFORM_SUPER_ADMIN</option>
                 <option value="EMPLOYEE">EMPLOYEE</option>
@@ -63,6 +65,7 @@ export const App: React.FC = () => {
         <main>
           {activeView === 'Req2WebEmployeeDirectoryOnboardingShell' && <Req2WebEmployeeDirectoryOnboardingShell activeRole={activeRole} workspaceLocked={workspaceLocked} />}
           {activeView === 'Req8WebDeleteActionConfirmationModalErrorHView' && <Req8WebDeleteActionConfirmationModalErrorHView activeRole={activeRole} workspaceLocked={workspaceLocked} />}
+          {activeView === 'Req3ProvideDeleteButtonCapabilityView' && <Req3ProvideDeleteButtonCapabilityView activeRole={activeRole} workspaceLocked={workspaceLocked} />}
         </main>
       </div>
     </QueryClientProvider>
