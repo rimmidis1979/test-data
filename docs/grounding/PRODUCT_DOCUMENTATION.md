@@ -2,7 +2,7 @@
 
 ## 1. Executive Product Overview & Technical Baseline
 - **Product Slug:** `employee-management-system`
-- **Technology Stack:** TypeScript 5.x · React 19 + Vite + Tailwind CSS · REST / OpenAPI + TanStack Query Cache · npm + Vite + Vitest
+- **Technology Stack:** Java 21 + TypeScript 5.x · Spring Boot 3.4 + React 19 + Vite · PostgreSQL + Spring Data JPA + TanStack Query · Maven + Vite + JUnit 5 / Vitest
 - **Repository & Grounding Branch:** `https://github.com/rimmidis1979/test-data.git` (branch `grounding` @ `7b0fb8ef`)
 - **Total Grounded Product Features:** 2
 - **Requirements Developed via Child Custom Workspaces:** 2
@@ -47,8 +47,8 @@ Given a duplicate email within the same tenant, When POST /api/v1/employees is c
 
 Given a DELETE request on /api/v1/employees/{id}, When executed, Then return 405 Method Not Allowed with zero physical row removal.
 - **Delivery Status & Git Lineage:** `COMPLETED` on branch `feat/employee-management-system-req-1-service-core-employee-directory-lifecycle-api` (`pending`)
-- **New Features Added to Product:** **REQ-1 (Service): Core Employee Directory & Lifecycle API** (`req-1-service-core-employee-directory-lifecycle-api`)
-- **Custom Workspace Deliverables:** `3` documentation artifact(s), `12` committed/code file(s) · Maven Compile `PASSED`, JUnit 5 Tests `0/0`
+- **Existing Product Features Enhanced:** **REQ-1 (Service): Core Employee Directory & Lifecycle API** (`req-1-service-core-employee-directory-lifecycle-api`), **REQ-2 (Web): Employee Directory & Onboarding Shell** (`req-2-web-employee-directory-onboarding-shell`)
+- **Custom Workspace Deliverables:** `3` documentation artifact(s), `22` committed/code file(s) · Maven Compile `PASSED`, JUnit 5 Tests `10/10`
 
 ### Requirement 2 — REQ-2 (Web): Employee Directory & Onboarding Shell (Custom Workspace `req-2-web-employee-directory-onboarding-shell`)
 - **Requirement Objective:** Project: employee-portal-web (EPW-201) | Depends On: REQ-1
@@ -62,8 +62,7 @@ Given an EMPLOYEE role, When /employees loads without admin privileges, Then mut
 Given a 409 Conflict on duplicate email, When submitting the onboarding drawer, Then display an inline conflict error without losing form input.
 
 Given a tenant switch, When the view updates, Then TanStack Query cache is cleared before fetching the new tenant's directory.
-- **Delivery Status & Git Lineage:** `EXECUTING` on branch `feat/req-2-web-employee-directory-onboarding-shell` (`uncommitted`)
-- **New Features Added to Product:** **REQ-2 (Web): Employee Directory & Onboarding Shell** (`req-2-web-employee-directory-onboarding-shell`)
-- **Existing Product Features Enhanced:** **REQ-1 (Service): Core Employee Directory & Lifecycle API** (`req-1-service-core-employee-directory-lifecycle-api`)
-- **Custom Workspace Deliverables:** `1` documentation artifact(s), `0` committed/code file(s) · Specification & Working-Branch Artifacts Verified
+- **Delivery Status & Git Lineage:** `AWAITING_EXECUTION` on branch `feat/req-2-web-employee-directory-onboarding-shell` (`uncommitted`)
+- **Product Scope Impact:** Updated core specification & product knowledge baseline.
+- **Custom Workspace Deliverables:** `3` documentation artifact(s), `0` committed/code file(s) · Specification & Working-Branch Artifacts Verified
 
